@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💕 Dành Cho Em</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== PARTICLES BACKGROUND ===== -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ===== SCREEN 1: INTRO ===== -->
+  <div id="screen-intro" class="screen active">
+    <div class="intro-content">
+      <div class="logo-heart">♥</div>
+      <h1 class="intro-title">Dành Cho Em</h1>
+      <p class="intro-subtitle">Có một điều anh muốn nói với em...</p>
+      <button id="btn-start" class="btn-start">
+        <span>Nhấn vào đây</span>
+        <div class="btn-ripple"></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 2: MESSAGES ===== -->
+  <div id="screen-messages" class="screen">
+    <div class="messages-container">
+      <div id="messages-box" class="messages-box"></div>
+      <div id="typing-indicator" class="typing-indicator hidden">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div id="msg-continue" class="msg-continue hidden">
+      <button id="btn-to-heart" class="btn-continue">
+        💝 Xem điều tiếp theo
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 3: HEART + ORBIT ===== -->
+  <div id="screen-heart" class="screen">
+    <div class="heart-scene-wrapper">
+      <h2 class="heart-title">Em là tất cả của anh ♥</h2>
+
+      <!-- 3D Heart of Cubes -->
+      <div class="heart-scene">
+        <div id="heart-3d" class="heart-3d"></div>
+      </div>
+
+      <!-- Orbit Photos -->
+      <div id="orbit-ring" class="orbit-ring"></div>
+    </div>
+
+    <p class="heart-caption">Nhấn vào ảnh để xem nhé 📸</p>
+  </div>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button id="lightbox-close" class="lightbox-close">✕</button>
+      <img id="lightbox-img" src="" alt="Photo" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

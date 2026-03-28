@@ -1,0 +1,402 @@
+/* ===================================================
+   LOVE PAGE — style.css
+   =================================================== */
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --pink:     #ff6b8a;
+  --red:      #ff3366;
+  --purple:   #c44dff;
+  --dark:     #0a0012;
+  --dark2:    #160025;
+  --glow:     0 0 20px rgba(255,107,138,.6);
+  --glow-lg:  0 0 50px rgba(255,51,102,.5), 0 0 100px rgba(196,77,255,.3);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background: var(--dark);
+  color: #fff;
+}
+
+/* ---------- PARTICLES CANVAS ---------- */
+#particles-canvas {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+}
+
+/* ---------- SCREENS ---------- */
+.screen {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .8s ease;
+}
+.screen.active {
+  opacity: 1; pointer-events: all;
+}
+.screen.fade-out {
+  opacity: 0; pointer-events: none;
+}
+
+/* =============================================
+   SCREEN 1 — INTRO
+   ============================================= */
+#screen-intro {
+  flex-direction: column;
+  background: radial-gradient(ellipse at center, #200030 0%, var(--dark) 70%);
+}
+
+.intro-content {
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
+}
+
+.logo-heart {
+  font-size: 90px;
+  color: var(--red);
+  text-shadow: var(--glow-lg);
+  animation: heartbeat 1.4s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.15); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.1); }
+  70%       { transform: scale(1); }
+}
+
+.intro-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 0 18px rgba(255,107,138,.7));
+}
+
+.intro-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,.6);
+  letter-spacing: .04em;
+}
+
+.btn-start {
+  position: relative; overflow: hidden;
+  margin-top: 10px;
+  padding: 16px 44px;
+  border: none; border-radius: 60px;
+  background: linear-gradient(135deg, var(--red), var(--purple));
+  color: #fff;
+  font-size: 1.1rem; font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--glow-lg);
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-start:hover { transform: scale(1.06); box-shadow: 0 0 60px rgba(255,51,102,.8); }
+.btn-start:active { transform: scale(.97); }
+
+.btn-ripple {
+  position: absolute; inset: 0; border-radius: 60px;
+  background: radial-gradient(circle, rgba(255,255,255,.25) 0%, transparent 70%);
+  animation: ripplePulse 2s ease-in-out infinite;
+}
+@keyframes ripplePulse {
+  0%, 100% { opacity: 0; transform: scale(.8); }
+  50%       { opacity: 1; transform: scale(1.2); }
+}
+
+/* =============================================
+   SCREEN 2 — MESSAGES
+   ============================================= */
+#screen-messages {
+  flex-direction: column;
+  gap: 24px;
+  background: radial-gradient(ellipse at 30% 60%, #1a0030 0%, var(--dark) 70%);
+  padding: 20px;
+}
+
+.messages-container {
+  width: min(600px, 94vw);
+  max-height: 75vh;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 20px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,107,138,.3) transparent;
+}
+.messages-container::-webkit-scrollbar { width: 4px; }
+.messages-container::-webkit-scrollbar-thumb { background: rgba(255,107,138,.4); border-radius: 4px; }
+
+.messages-box {
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+/* Chat bubble */
+.msg-bubble {
+  max-width: 80%;
+  padding: 14px 20px;
+  border-radius: 22px;
+  font-size: 1rem; line-height: 1.6;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: bubbleIn .5s ease forwards;
+}
+@keyframes bubbleIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg-bubble.from-him {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #ff3366cc, #c44dffcc);
+  border-bottom-left-radius: 6px;
+  box-shadow: 0 4px 20px rgba(255,51,102,.3);
+}
+.msg-bubble.from-her {
+  align-self: flex-end;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  border-bottom-right-radius: 6px;
+}
+
+.msg-emoji {
+  font-size: 1.8rem;
+  align-self: center;
+  animation: floatEmoji 3s ease-in-out infinite;
+}
+@keyframes floatEmoji {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50%       { transform: translateY(-8px) rotate(5deg); }
+}
+
+/* Typing indicator */
+.typing-indicator {
+  align-self: flex-start;
+  display: flex; gap: 5px; align-items: center;
+  padding: 12px 18px;
+  background: rgba(255,255,255,.07);
+  border-radius: 20px; border-bottom-left-radius: 4px;
+  width: fit-content;
+}
+.typing-indicator span {
+  width: 7px; height: 7px;
+  background: rgba(255,107,138,.8);
+  border-radius: 50%;
+  animation: typingDot 1.2s ease-in-out infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay: .2s; }
+.typing-indicator span:nth-child(3) { animation-delay: .4s; }
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: .5; }
+  30%            { transform: translateY(-6px); opacity: 1; }
+}
+.typing-indicator.hidden { display: none; }
+
+/* Continue button */
+.msg-continue {
+  display: flex; justify-content: center;
+}
+.msg-continue.hidden { display: none; }
+
+.btn-continue {
+  padding: 14px 36px;
+  border: none; border-radius: 50px;
+  background: linear-gradient(135deg, var(--red), var(--purple));
+  color: #fff; font-size: 1rem; font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--glow);
+  transition: transform .2s, box-shadow .2s;
+  animation: continuePulse 2s ease-in-out infinite;
+}
+.btn-continue:hover { transform: scale(1.06); }
+@keyframes continuePulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,107,138,.5); }
+  50%       { box-shadow: 0 0 40px rgba(255,107,138,.9); }
+}
+
+/* =============================================
+   SCREEN 3 — HEART + ORBIT
+   ============================================= */
+#screen-heart {
+  flex-direction: column; gap: 0;
+  background: radial-gradient(ellipse at center, #1a0028 0%, var(--dark) 75%);
+  overflow: hidden;
+}
+
+.heart-scene-wrapper {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  flex: 1; width: 100%;
+}
+
+.heart-title {
+  position: absolute; top: 24px;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.5rem, 5vw, 2.6rem);
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 12px rgba(255,107,138,.6));
+  z-index: 20; text-align: center; width: 100%;
+}
+
+/* ---- 3D Heart Scene ---- */
+.heart-scene {
+  position: absolute;
+  perspective: 900px;
+  z-index: 5;
+}
+
+.heart-3d {
+  position: relative;
+  width: 320px; height: 300px;
+  transform-style: preserve-3d;
+  animation: heartRotate 10s linear infinite;
+}
+@keyframes heartRotate {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+
+/* Individual cube */
+.cube {
+  position: absolute;
+  width: 18px; height: 18px;
+  transform-style: preserve-3d;
+  animation: cubeSpinSelf var(--spin-dur, 3s) linear infinite var(--spin-delay, 0s);
+}
+@keyframes cubeSpinSelf {
+  from { transform: translate3d(var(--tx), var(--ty), var(--tz)) rotateX(0) rotateY(0) rotateZ(0); }
+  to   { transform: translate3d(var(--tx), var(--ty), var(--tz)) rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+}
+
+.cube .face {
+  position: absolute; width: 100%; height: 100%;
+  border: 1px solid rgba(255,255,255,.2);
+  backface-visibility: visible;
+}
+.cube .front  { transform: translateZ(9px);  }
+.cube .back   { transform: rotateY(180deg) translateZ(9px); }
+.cube .left   { transform: rotateY(-90deg) translateZ(9px); }
+.cube .right  { transform: rotateY(90deg)  translateZ(9px); }
+.cube .top    { transform: rotateX(90deg)  translateZ(9px); }
+.cube .bottom { transform: rotateX(-90deg) translateZ(9px); }
+
+/* ---- Orbit Ring (inside heart) ---- */
+.orbit-ring {
+  position: absolute;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  z-index: 25;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Each orbit item */
+.orbit-item {
+  position: absolute;
+  width: 60px; height: 60px;
+  left: calc(50% - 30px); top: calc(50% - 30px);
+  cursor: pointer;
+  animation: orbitSpin var(--orbit-dur, 12s) linear infinite;
+  transform-origin: center center;
+}
+@keyframes orbitSpin {
+  from { transform: rotate(var(--start-deg)) translateX(90px) rotate(calc(-1 * var(--start-deg))); }
+  to   { transform: rotate(calc(var(--start-deg) + 360deg)) translateX(90px) rotate(calc(-1 * (var(--start-deg) + 360deg))); }
+}
+
+.orbit-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.85);
+  box-shadow: 0 0 14px rgba(255,51,102,.7), 0 0 28px rgba(196,77,255,.4);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.orbit-item:hover img {
+  transform: scale(1.25);
+  border-color: #fff;
+  box-shadow: 0 0 24px rgba(255,107,138,.9), 0 0 48px rgba(196,77,255,.7);
+}
+
+.heart-caption {
+  position: absolute; bottom: 20px;
+  font-size: .9rem;
+  color: rgba(255,255,255,.45);
+  letter-spacing: .05em;
+  z-index: 20;
+}
+
+/* =============================================
+   LIGHTBOX
+   ============================================= */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+}
+.lightbox.hidden { display: none; }
+
+.lightbox-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(3px);
+  cursor: pointer;
+}
+
+.lightbox-content {
+  position: relative; z-index: 101;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  animation: lbIn .35s cubic-bezier(.22,1,.36,1) both;
+  max-width: 90vw; max-height: 90vh;
+}
+@keyframes lbIn {
+  from { opacity: 0; transform: scale(.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.lightbox-content img {
+  max-width: min(80vw, 640px);
+  max-height: 70vh;
+  border-radius: 20px;
+  object-fit: contain;
+  box-shadow: 0 0 60px rgba(255,51,102,.5), 0 0 120px rgba(196,77,255,.3);
+  border: 2px solid rgba(255,107,138,.5);
+}
+
+.lightbox-close {
+  position: absolute; top: -20px; right: -20px;
+  width: 40px; height: 40px;
+  border: none; border-radius: 50%;
+  background: var(--red);
+  color: #fff; font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 0 16px rgba(255,51,102,.7);
+  transition: transform .2s;
+}
+.lightbox-close:hover { transform: scale(1.15) rotate(90deg); }
+
+.lightbox-caption {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.3rem;
+  color: rgba(255,255,255,.75);
+  text-align: center;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .orbit-item { width: 48px; height: 48px; left: calc(50% - 24px); top: calc(50% - 24px); }
+  @keyframes orbitSpin {
+    from { transform: rotate(var(--start-deg)) translateX(65px) rotate(calc(-1 * var(--start-deg))); }
+    to   { transform: rotate(calc(var(--start-deg) + 360deg)) translateX(65px) rotate(calc(-1 * (var(--start-deg) + 360deg))); }
+  }
+  .orbit-ring { width: 140px; height: 140px; }
+  .heart-3d { width: 220px; height: 200px; transform: scale(.75); }
+}
